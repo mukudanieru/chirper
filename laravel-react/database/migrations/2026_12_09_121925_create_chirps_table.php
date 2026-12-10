@@ -13,8 +13,10 @@ return new class extends Migration
     {
         Schema::create('chirps', function (Blueprint $table) {
             $table->id();
+            $table->foreignUuid('user_id')
+                ->constrained('users');
             $table->text('chirp');
-            $table->bigInteger('likes');
+            $table->bigInteger('likes')->default(0);
             $table->timestamps();
         });
     }
